@@ -1,5 +1,5 @@
 /* =============================================================
-   CHAT RECAP: page logic
+   discord wrapped: page logic
    Sections:
      1. Settings          6. Loading messages
      2. Helpers           7. Filters
