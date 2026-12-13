@@ -34,14 +34,20 @@ body {
   color: var(--text);
   font: 16px/1.55 var(--font);
   overflow-x: clip;
-
   background-color: var(--background);
+}
+
+/* The background photo, pinned to the screen (works on iPhone too) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background-image:
-    linear-gradient(rgba(21, 19, 43, 0.4), rgba(21, 19, 43, 0.4)),
-    url("images/ryliver.jpg");
+    linear-gradient(rgba(58, 45, 63, 0.55), rgba(58, 45, 63, 0.55)),
+    var(--bg-image, url("images/ryliver.jpg"));
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 h1, h2, h3 {
@@ -618,4 +624,14 @@ header h1 .grad {
 header h1 {
   text-shadow: none;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+
+/* ...all your other rules above... */
+
+@media (max-width: 600px) {
+  body::before {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+  }
 }
