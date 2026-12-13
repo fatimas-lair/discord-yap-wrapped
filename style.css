@@ -626,12 +626,3 @@ header h1 {
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
-/* ...all your other rules above... */
-
-@media (max-width: 600px) {
-  body::before {
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center top;
-  }
-}
