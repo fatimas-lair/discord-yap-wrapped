@@ -15,9 +15,9 @@
 
 const TOP_COUNT = 5;         // how many servers / people each list shows
 const EMOJI_COUNT = 6;       // how many emoji to show
-const MESSAGE_ROWS = 100;    // rows in the "Browse messages" table
-const CALL_ROWS = 150;       // rows in the call log
-const MAX_CALL_HOURS = 12;   // skip "calls" longer than this (usually broken data)
+const MESSAGE_ROWS = 50;    // rows in the "Browse messages" table
+const CALL_ROWS = 50;       // rows in the call log
+const MAX_CALL_HOURS = 24;   // skip "calls" longer than this (usually broken data)
 
 
 // =============================================================
