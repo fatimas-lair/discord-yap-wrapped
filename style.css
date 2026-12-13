@@ -6,17 +6,17 @@
 
 :root {
   /* EDIT ME: the color palette */
-  --background: #15132b;   /* page background */
-  --card: #211e42;         /* cards, tables, filter bar */
-  --card-dark: #191636;    /* inputs and empty bar tracks */
-  --border: #353060;       /* thin outlines */
-  --text: #f4f2ff;         /* main text */
-  --muted: #aba6d3;        /* secondary text */
-  --accent: #8b93ff;       /* big numbers, buttons, bars */
-  --highlight: #7be0c3;    /* selected bars, focus rings */
+  --background: #3a2d3f;   /* page background */
+  --card: #ead3da;         /* cards, tables, filter bar */
+  --card-dark: #dcbcc6;    /* inputs and empty bar tracks */
+  --border: #c9a2b0;       /* thin outlines */
+  --text: #2e2a40;         /* main text */
+  --muted: #6e5d74;        /* secondary text */
+  --accent: #44628f;       /* big numbers, buttons, bars */
+  --highlight: #b9567c;    /* selected bars, focus rings */
 
   /* EDIT ME: fonts and rounding */
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 14px;
 
   color-scheme: dark;
@@ -31,10 +31,17 @@
 
 body {
   margin: 0;
-  background: var(--background);
   color: var(--text);
   font: 16px/1.55 var(--font);
   overflow-x: clip;
+
+  background-color: var(--background);
+  background-image:
+    linear-gradient(rgba(21, 19, 43, 0.4), rgba(21, 19, 43, 0.4)),
+    url("images/ryliver.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 h1, h2, h3 {
@@ -101,7 +108,7 @@ h3 { font-size: 19px; font-weight: 700; }
 .button-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--background);
+  color: #ffffff;
 }
 
 .button:disabled {
@@ -208,7 +215,7 @@ summary:focus-visible {
 .pill[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--background);
+  color: #ffffff;
 }
 
 .pill[aria-pressed="true"] small { color: var(--background); }
@@ -275,7 +282,7 @@ summary:focus-visible {
 
 .segmented button[aria-pressed="true"] {
   background: var(--accent);
-  color: var(--background);
+  color: #ffffff;
 }
 
 .active-filters {
@@ -581,4 +588,34 @@ mark {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Text that sits directly on the photo, not on a card */
+header h1,
+header .lead,
+.help summary,
+.help ol,
+.results-top h2,
+.hint,
+.section > .container > h2,
+.section > .container > .muted {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+header .lead {
+  color: #f6dde6;   /* pale pink */
+}
+
+/* Gradient on the words only, so emoji keep their real colors */
+header h1 .grad {
+  background: linear-gradient(90deg, #ffffff, #f6b8d1, #9ec3e6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+header h1 {
+  text-shadow: none;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
